@@ -106,7 +106,39 @@ footer .brand{color:white}footer p{margin:8px 0 0;font-size:.85rem;color:#9eafc2
  </div>
 </header>
 <main>
-<section class="hero" id="home">
+<section class="materials" id="materials">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Study library</div>
+        <h2>Notes and learning materials</h2>
+        <p>Find notes and PDFs by class and subject.</p>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px">
+      <select id="classFilter">
+        <option value="All">All Classes</option>
+        <option value="Class 9">Class 9</option>
+        <option value="Class 10">Class 10</option>
+      </select>
+
+      <select id="subjectFilter">
+        <option value="All">All Subjects</option>
+        <option value="English">English</option>
+        <option value="Assamese">Assamese</option>
+        <option value="Mathematics">Mathematics</option>
+        <option value="Science">Science</option>
+        <option value="Social Science">Social Science</option>
+      </select>
+    </div>
+
+    <div class="material-grid" id="resourceList">
+      <p>Loading study materials...</p>
+    </div>
+  </div>
+</section>
+
  <div class="wrap hero-grid">
   <div>
    <span class="pill"><span class="dot"></span> YOUR FREE LEARNING PLATFORM</span>
@@ -192,6 +224,75 @@ const navlinks=document.getElementById('navlinks');
 menuBtn.addEventListener('click',()=>navlinks.classList.toggle('open'));
 navlinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navlinks.classList.remove('open')));
 document.getElementById('year').textContent=new Date().getFullYear();
-</script>
+   
+let allResources = [];
+
+async function loadResources() {
+  const container = document.getElementById("resourceList");
+
+  try {
+    const response = await fetch("./resources.json");
+
+    if (!response.ok) {
+      throw new Error("Could not load resources");
+    }
+
+    allResources = await response.json();
+    displayResources();
+  } catch (error) {
+    container.textContent = "Study materials could not be loaded. Please try again later.";
+  }
+}
+
+function displayResources() {
+  const container = document.getElementById("resourceList");
+  const selectedClass = document.getElementById("classFilter").value;
+  const selectedSubject = document.getElementById("subjectFilter").value;
+
+  const filtered = allResources.filter(item =>
+    (selectedClass === "All" || item.class === selectedClass) &&
+    (selectedSubject === "All" || item.subject === selectedSubject)
+  );
+
+  container.innerHTML = "";
+
+  if (filtered.length === 0) {
+    container.textContent = "No materials found.";
+    return;
+  }
+
+  filtered.forEach(item => {
+    const card = document.createElement("article");
+    card.className = "material";
+
+    const icon = document.createElement("div");
+    icon.className = "file";
+    icon.textContent = "📄";
+
+    const title = document.createElement("h3");
+    title.textContent = item.title;
+
+    const details = document.createElement("p");
+    details.textContent =
+      `${item.class} • ${item.subject} • ${item.type}`;
+
+    const link = document.createElement("a");
+    link.href = item.file;
+    link.textContent = "View / Download PDF →";
+    link.target = "_blank";
+    link.rel = "noopener";
+
+    card.append(icon, title, details, link);
+    container.appendChild(card);
+  });
+}
+
+document.getElementById("classFilter")
+  .addEventListener("change", displayResources);
+
+document.getElementById("subjectFilter")
+  .addEventListener("change", displayResources);
+
+loadResources();</script>
 </body>
 </html>
