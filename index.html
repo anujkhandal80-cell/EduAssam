@@ -195,7 +195,147 @@ footer .brand{color:white}footer p{margin:8px 0 0;font-size:.85rem;color:#9eafc2
  <div class="wrap">
   <div class="section-head"><div><div class="eyebrow">Test your preparation</div><h2>Practise. Check. Improve.</h2><p>Use mock tests to check your understanding and identify topics that need more revision.</p></div></div>
   <div class="practice-box"><div><h3>Class 10 English · A Letter to God</h3><p>20 multiple-choice questions · 1 mark each · instant score and answer review.</p></div><a class="btn" href="#letter-test">Start MCQ test →</a></div>
-   <div class="quiz" id="letter-test"><div class="quiz-top"><span>Class 10 English: A Letter to God</span><span>20 Questions · 20 Marks</span></div><p>Choose one answer for each question, then tap <strong>Submit test</strong> to see your score and explanations.</p><div id="quizQuestions"></div><div class="quiz-actions"><button type="button" id="submitQuiz">Submit test</button><button type="button" class="secondary" id="resetQuiz">Retake test</button></div><div id="quizResult" hidden aria-live="polite"></div><div id="answerReview" class="answer-review"></div></div>
+   <div class="quiz" id="letter-test"><div class="quiz-top">
+<section id="letter-to-god-test" class="mcq-section">
+  <h2>A Letter to God – Class 10 MCQ Test</h2>
+  <p>20 Questions | 20 Marks | 20 Minutes</p>
+
+  <form id="mcqForm">
+    <div id="questions"></div>
+    <button type="submit">Submit Test</button>
+  </form>
+
+  <div id="result" aria-live="polite"></div>
+  <button type="button" onclick="location.reload()">Retake Test</button>
+</section>
+
+<style>
+.mcq-section {
+  max-width: 850px;
+  margin: 30px auto;
+  padding: 20px;
+  background: #f4f8ff;
+  border-radius: 14px;
+  color: #172554;
+}
+.mcq-question {
+  background: white;
+  padding: 15px;
+  margin: 15px 0;
+  border-radius: 10px;
+}
+.mcq-question label {
+  display: block;
+  padding: 7px;
+  cursor: pointer;
+}
+.mcq-section button {
+  background: #1746a2;
+  color: white;
+  border: 0;
+  padding: 12px 20px;
+  border-radius: 8px;
+  margin: 8px 5px 8px 0;
+}
+#result { margin-top: 20px; font-weight: bold; }
+</style>
+
+<script>
+const mcqs = [
+["Who is the author of A Letter to God?",
+ ["Ruskin Bond","G. L. Fuentes","R. K. Narayan","Mulk Raj Anand"],1,
+ "G. L. Fuentes wrote the story."],
+["What was Lencho's profession?",
+ ["Teacher","Postmaster","Farmer","Shopkeeper"],2,
+ "Lencho was a hardworking farmer."],
+["Where was Lencho's house situated?",
+ ["In a city","On the crest of a low hill","Near a river","In a forest"],1,
+ "His house stood on the crest of a low hill."],
+["What did Lencho hope for?",
+ ["Snow","Rain","Sunshine","A storm"],1,
+ "His crop needed rain."],
+["What did the field look like before the hailstorm?",
+ ["A river of mud","A field of flowers","A forest","A desert"],1,
+ "The ripe corn was full of flowers."],
+["What destroyed Lencho's crop?",
+ ["Flood","Drought","Hailstorm","Fire"],2,
+ "A severe hailstorm destroyed the crop."],
+["How long did the hailstorm last?",
+ ["One hour","Half an hour","Two hours","Ten minutes"],1,
+ "The hailstorm continued for about an hour."],
+["What did Lencho compare the hailstones to?",
+ ["Pearls","Silver coins","New coins","Diamonds"],2,
+ "He compared the hailstones to new coins."],
+["How much money did Lencho ask God for?",
+ ["50 pesos","70 pesos","100 pesos","200 pesos"],2,
+ "Lencho requested one hundred pesos."],
+["To whom did Lencho write a letter?",
+ ["The mayor","The postmaster","God","His friend"],2,
+ "Lencho wrote directly to God."],
+["Who first read Lencho's letter?",
+ ["The postmaster","The postman","The farmer's son","The priest"],0,
+ "The postmaster came across the letter."],
+["Why did the postmaster decide to help Lencho?",
+ ["He wanted a reward","He was moved by Lencho's faith","He knew Lencho personally","He feared God"],1,
+ "He wanted to preserve Lencho's faith in God."],
+["How much money did Lencho receive?",
+ ["100 pesos","70 pesos","60 pesos","50 pesos"],2,
+ "He received only seventy pesos."],
+["Why was Lencho angry after opening the letter?",
+ ["There was no letter","The money was less than he requested","The money was damaged","The letter was late"],1,
+ "He had asked for one hundred pesos but received seventy."],
+["What did Lencho call the post office employees?",
+ ["Kind people","A bunch of crooks","Good friends","Helpers"],1,
+ "He wrongly suspected the employees of stealing the money."],
+["What does Lencho's faith in God show?",
+ ["Greed","Fear","Deep trust","Dishonesty"],2,
+ "Lencho had complete faith in God's help."],
+["What is the central theme of the story?",
+ ["War","Faith and human kindness","Education","Adventure"],1,
+ "The story explores faith, kindness and irony."],
+["What is the meaning of 'amiable'?",
+ ["Friendly","Angry","Cruel","Careless"],0,
+ "'Amiable' means friendly or pleasant."],
+["What is the meaning of 'draped'?",
+ ["Covered","Broken","Burnt","Removed"],0,
+ "'Draped' means covered or hung loosely."],
+["Why is the ending of the story ironic?",
+ ["Lencho thanks the postmaster","Lencho blames the very people who helped him","God answers Lencho directly","The storm returns"],1,
+ "Lencho suspects the helpers of stealing part of the money."]
+];
+
+const questionBox = document.getElementById("questions");
+
+mcqs.forEach((q, i) => {
+  const div = document.createElement("div");
+  div.className = "mcq-question";
+  div.innerHTML = `<h3>${i+1}. ${q[0]}</h3>` +
+    q[1].map((option,j) =>
+      `<label><input type="radio" name="q${i}" value="${j}"> ${String.fromCharCode(65+j)}. ${option}</label>`
+    ).join("");
+  questionBox.appendChild(div);
+});
+
+document.getElementById("mcqForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  let score = 0;
+  let review = "<h3>Your Result</h3>";
+
+  mcqs.forEach((q,i) => {
+    const selected = document.querySelector(`input[name="q${i}"]:checked`);
+    const correct = selected && Number(selected.value) === q[2];
+    if(correct) score++;
+
+    review += `<p>${i+1}. ${correct ? "Correct" : "Incorrect"}.
+      Correct answer: ${q[1][q[2]]}<br>${q[3]}</p>`;
+  });
+
+  document.getElementById("result").innerHTML =
+    `<h2>Your Score: ${score}/20</h2>` + review;
+  document.getElementById("result").scrollIntoView({behavior:"smooth"});
+});
+</script>
+ <span>Class 10 English: A Letter to God</span> <span>20 Questions · 20 Marks</span></div><p>Choose one answer for each question, then tap <strong>Submit test</strong> to see your score and explanations.</p><div id="quizQuestions"></div><div class="quiz-actions"><button type="button" id="submitQuiz">Submit test</button><button type="button" class="secondary" id="resetQuiz">Retake test</button></div><div id="quizResult" hidden aria-live="polite"></div><div id="answerReview" class="answer-review"></div></div>
  </div>
 </section>
 </main>
